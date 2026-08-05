@@ -1,0 +1,15 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+instance/
+.env
+*.db
+*.sqlite3
+
+# Images uploadees par les utilisateurs (contenu genere a l'usage, pas du code)
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Fichiers internes de l'outil Claude Code, pas lies au projet
+.claude/

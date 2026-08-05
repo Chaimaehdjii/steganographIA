@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="max-w-xl mx-auto card-dark p-8 rounded-2xl">
+    <div class="flex items-start gap-4">
+      <div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-orange-600 to-yellow-400 flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v20" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h2 class="text-lg font-semibold">Détecter si une image provient d'une IA</h2>
+        <p class="text-sm muted mt-1">Analyse par un modèle CNN entraîné pour distinguer les images générées par IA des images réelles.</p>
+      </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="mt-4 upload-form">
+      {{ form.hidden_tag() }}
+      <div class="mb-3 file-drop">
+        <label class="block text-sm text-slate-600">{{ form.file.label }}</label>
+        {{ form.file(class_='w-full mt-2') }}
+        <div class="mt-3 text-xs text-slate-400">Max 10MB. Types: PNG/JPG/JPEG</div>
+        <div class="preview-area mt-3" aria-hidden="true"></div>
+      </div>
+      <div class="text-right">{{ form.submit(class_='px-4 py-2 bg-orange-500 text-white rounded') }}</div>
+    </form>
+
+    {% if result %}
+      {% if result.ok %}
+        <div class="mt-6 p-4 rounded bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.04)] text-center">
+          <div class="text-lg font-semibold {{ 'text-red-400' if result.is_ai else 'text-emerald-400' }}">
+            {{ '🤖' if result.is_ai else '📷' }} {{ result.label }}
+          </div>
+          <div class="mt-3 text-sm muted">Confiance : {{ '%.1f'|format(result.confidence) }}%</div>
+          <div class="mt-2 w-full h-2 rounded bg-[rgba(255,255,255,0.06)] overflow-hidden">
+            <div class="h-full rounded {{ 'bg-red-500' if result.is_ai else 'bg-emerald-500' }}" style="width: {{ result.confidence }}%"></div>
+          </div>
+        </div>
+      {% else %}
+        <div class="mt-6 p-4 rounded bg-[rgba(255,255,255,0.02)] border border-red-500/20 text-center">
+          <div class="text-sm font-semibold text-red-400">{{ result.message }}</div>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+{% endblock %}

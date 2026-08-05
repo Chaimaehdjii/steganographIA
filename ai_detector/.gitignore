@@ -1,0 +1,25 @@
+# Python virtual environment
+venv/
+
+# Model files - garder uniquement le modele de production, pas les backups/checkpoints/legacy
+*.h5
+*.keras
+*.keras.bak
+!ai_detector.keras
+
+# Dataset and image artifacts
+*.png
+*.jpg
+*.jpeg
+!training_curve.png
+
+# Bytecode
+__pycache__/
+*.py[cod]
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
